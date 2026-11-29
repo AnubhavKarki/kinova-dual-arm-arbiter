@@ -21,13 +21,6 @@
     "notes": "Woodland, meadow and paths; trunk colliders. No drone or person included."
   },
   {
-    "name": "scenes/outdoors/residential-street",
-    "version": "1.0.0",
-    "sha256": "32d265892b30f78e1f7c99b6e713eaaaaf7fcba56f8518546a3d0e19d672cbd6",
-    "group": "Scenes",
-    "notes": "Neighborhood, sidewalks, curb cuts and parked cars; road/sidewalk colliders and four lighting looks. Uses built-in OmniPBR."
-  },
-  {
     "name": "scenes/interiors/home-kitchen",
     "version": "1.0.0",
     "sha256": "0ccf32dda09842b8cbdc814314676585536f0c0d8c0ce88e75bd20c6a72183d3",

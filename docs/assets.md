@@ -33,13 +33,13 @@ Use the native USD/Isaac reference API for those paths.
 
 ## Alloy's curated catalog
 
-**Available now: 23 assets**, published and storage-integrity checked on
+**Available now: 22 assets**, published and storage-integrity checked on
 29 November 2026 in [Alloy's organization in the Antioch Console](https://console.antioch.com/?org_id=org_HnzN6KJUhcYpReO2).
 Browse the **Assets** tab. Names are grouped into `scenes/`, `robots/`,
 `hackathon/`, `objects/`, `kits/`, and `mechanisms/`.
 Exact version pins and SHA-256 digests are also in [assets.json](../assets.json).
 
-Only reviewed, customer-independent packages are included. NVIDIA's stock
+Do not add assets created for customers to this catalog. NVIDIA's stock
 library stays linked above. A visually detailed scene is not automatically a
 complete physics task: the table distinguishes visual geometry from authored
 colliders or articulation. Mechanism dynamics are estimates, not calibrated
@@ -52,7 +52,6 @@ hardware. See [validation status](validation.md) for what has actually been run.
 | `scenes/warehouse/pallet-storage` | `2.0.0` | Two layouts: cross aisle and bulk storage. Visual environment; add task-specific colliders. |
 | `scenes/factory/brake-caliper-line` | `1.0.0` | Four-station factory, robot arms, conveyors, guarding and AMR. Floor collider; no production controller or people. |
 | `scenes/outdoors/woodland` | `1.0.0` | Woodland, meadow and paths; trunk colliders. No drone or person included. |
-| `scenes/outdoors/residential-street` | `1.0.0` | Neighborhood, sidewalks, curb cuts and parked cars; road/sidewalk colliders and four lighting looks. Uses built-in OmniPBR. |
 | `scenes/interiors/home-kitchen` | `1.0.0` | Domestic kitchen for scene composition. Visual geometry; add collision for interaction. |
 | `scenes/interiors/hospital-ward` | `1.0.0` | One hospital environment with collision geometry. Public AWS RoboMaker conversion; notices retained. |
 | `scenes/outdoors/pondicherry` | `1.0.0` | Scanned outdoor street with collision mesh. Niantic Spatial, CC BY 4.0; attribution required. |

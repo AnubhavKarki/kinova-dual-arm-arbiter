@@ -17,7 +17,7 @@ separate working pieces from remaining onsite checks.
 | Cloud synthetic recording replay | Passed: 91 input samples, 392 finite measured states over 3.258 s |
 | Live local-to-cloud bridge through authenticated tunnel | Passed: 270 synthetic leader frames, one saved episode, zero invalid targets or protocol rejections |
 | Saved cloud episode → LeRobot export | Passed: 282 frames exported and Parquet read back, state dimension 9 / action dimension 6; synthetic source label retained |
-| Curated catalog | 23 published versions; stored SHA-256 verified against upload inputs; local USD/dependency review completed |
+| Curated catalog | 22 available versions; stored SHA-256 verified against upload inputs; local USD/dependency review completed |
 | Physical leader/follower | Not tested on the supplied hardware; onsite calibration, directions, limits and motion checks remain required |
 | Training or task success | Not evaluated; no trained policy, calibrated twin, or successful grasp is claimed |
 
@@ -35,9 +35,8 @@ This verifies transport, simulation, recording, and export; it does not replace
 physical hardware testing or establish training/task success.
 
 Catalog storage/dependency checks are not full dynamics or task validation for
-every environment. Three props received documented material repairs;
-Residential Street uses Isaac's built-in `OmniPBR.mdl`. See the [asset table](assets.md)
-for collision/articulation limits. The construction scene was withheld because
+every environment. Three props received documented material repairs.
+See the [asset table](assets.md) for collision/articulation limits. The construction scene was withheld because
 its source package has missing ground textures.
 
 To repeat the SO-101 model check:
