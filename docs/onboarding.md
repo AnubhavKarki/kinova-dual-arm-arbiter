@@ -1,75 +1,42 @@
-# Onboarding
+# Start here
 
-## Before starting
+## 1. Accept your email invitation
 
-Ask the hackathon organizers for an Antioch account invitation to **Alloy Robotics
-Hackathon** and access to this repository. Accept the invitation with the same
-email used to sign in. An organization URL does not grant membership.
+Accept the email invitation to the **Antioch Console** using the invited email
+address. Then sign in to the [Antioch Console](https://console.antioch.com/?org_id=org_HnzN6KJUhcYpReO2)
+and confirm access to **Alloy Robotics Hackathon**. Ask an organizer if the invite
+is missing or you cannot see the organization; the URL alone does not grant access.
 
-Use macOS or Linux with Git and uv; Windows participants can use WSL for ordinary
-cloud development, but USB passthrough and this POSIX keyboard bridge are not
-validated on Windows. Python 3.12 is installed automatically by uv when needed.
+## 2. Use the documentation in the Antioch Console
 
-Follow the [README quickstart](../README.md#first-cloud-run). Verify that
-`uv run antioch auth whoami` reports Alloy before running compute. The generated
-manifest rejects remote work under a different active organization.
+**Best practice: use the console docs directly for Antioch setup and usage.**
+They are the primary reference; this repo only adds hackathon-specific examples
+and configuration.
 
-## How work moves
+- [Welcome to Antioch](https://console.antioch.com/docs/quickstart/welcome-to-antioch)
+- [Install the SDK](https://console.antioch.com/docs/quickstart/install-the-sdk) — development setup and authentication
+- [Set up your agent](https://console.antioch.com/docs/quickstart/set-up-your-agent) — optional Codex / Claude Code support
+- [Local development](https://console.antioch.com/docs/running/local-development) — edit, sync, and run code
+- [Sessions](https://console.antioch.com/docs/platform/sessions) — interactive compute and session lifecycle
+- [More Antioch sections and separate external docs](resources.md)
 
-Your laptop holds code and USB devices. Antioch builds the simulator image and
-runs it on remote compute. The manifest maps `sim/` and `so101/` into
-`/workspace/project`. Recordings in `data/` and downloaded outputs are excluded;
-copy an input recording explicitly to the session that will replay it.
+## 3. Run the hackathon starter
 
-A **scenario** is a Python evaluation with typed parameters and persistent run
-history. A **session** is the temporary running service stack. Run artifacts
-survive session release; unuploaded files on a service do not.
+Follow the [README first cloud run](../README.md#first-cloud-run). Its setup script
+creates a unique project ID and binds the project to Alloy. Confirm that
+`uv run antioch auth whoami` reports **Alloy Robotics Hackathon** before running.
 
-## Interactive sessions
+The starter uses Python 3.12, installed automatically by uv if needed. No local
+GPU, Docker, or Isaac installation is required. macOS and Linux are supported;
+Windows participants can use WSL for ordinary cloud development. The optional
+USB / keyboard teleoperation workflow has not been validated on Windows.
 
-```bash
-uv run antioch session new
-```
+## 4. Choose your project
 
-Copy the returned session ID into each terminal used for that session:
+Explore the [available assets and robots](assets.md) or bring your own project.
+**The [SO-101 workflow](so101.md) is optional**: use it if you want to connect a
+physical leader to simulation, record a leader–follower pair, or collect simulated
+demonstrations. It is not required for onboarding or participating.
 
-```bash
-export SESSION=ses_REPLACE_WITH_RETURNED_ID
-uv run antioch service exec --session "$SESSION" -- python -c 'print("connected")'
-```
-
-`session new` adds a session; it does not replace an existing one. Avoid starting
-a new session for every script or trial. Explicit `--session` prevents an
-ambiguous target when you have several sessions.
-
-For an interactive scenario:
-
-```bash
-uv run antioch scenario run falling_cube --session "$SESSION" --stream
-```
-
-Open Mission Control / the session viewer in the console. Start live SO-101
-teleop with the [three-terminal procedure](so101.md#live-leader-to-simulation).
-A remote terminal cannot access a USB arm attached to your laptop.
-
-Download named run artifacts using the actual run ID:
-
-```bash
-uv run antioch scenario download RUN_ID --artifact ARTIFACT_NAME --output outputs/result.ext
-uv run antioch session release "$SESSION"
-```
-
-Inspect `uv run antioch session release --help` if working with a different SDK.
-Release only your sessions. Session quotas are organization/user limits, not
-permission to interrupt teammates' work.
-
-## Agents and editor support
-
-The SDK extra installs editor types for Isaac without installing the simulator.
-For Codex or Claude Code, follow [Set up your agent](https://console.antioch.com/docs/quickstart/set-up-your-agent).
-The Antioch plugin supplies platform workflows and versioned simulation research.
-`uv run antioch setup --dry-run` previews agent configuration;
-`uv run antioch setup` applies it when you choose to install the plugin.
-
-For a new Isaac Lab project, follow the [Antioch Isaac Lab engine guide](https://console.antioch.com/docs/simulation-capabilities/engines/isaac-lab-3-0).
-Use a separate project/runtime rather than importing Isaac Lab into this Isaac Sim image.
+For an Isaac Lab project, start with the [Isaac Lab engine guide in the console](https://console.antioch.com/docs/simulation-capabilities/engines/isaac-lab-3-0)
+and use its project/runtime setup. This repository's default image is Isaac Sim.

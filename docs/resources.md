@@ -1,4 +1,11 @@
-# Documentation map
+# Documentation
+
+## Antioch Console documentation
+
+**Use the documentation inside the Antioch Console directly as your primary
+reference for Antioch.** These links open individual sections of those docs;
+this repository does not duplicate the platform manual. Sign in after accepting
+your email invitation.
 
 | Need | Documentation |
 | --- | --- |
@@ -12,9 +19,18 @@
 | Asset catalog | [Manage assets](https://console.antioch.com/docs/organization/manage-assets) |
 | Agent-assisted development | [Set up your agent](https://console.antioch.com/docs/quickstart/set-up-your-agent) |
 | Current CLI syntax | `uv run antioch --help`, then each command's `--help` |
+| Isaac Lab on Antioch | [Engine guide](https://console.antioch.com/docs/simulation-capabilities/engines/isaac-lab-3-0) |
+
+## External documentation
+
+These are maintained by NVIDIA, Hugging Face, and the robot's authors outside
+the Antioch Console. Use them for native simulation APIs, learning frameworks,
+and optional hardware workflows.
+
+| Need | Documentation |
+| --- | --- |
 | Native simulation APIs | [Isaac Sim 6.0.1](https://docs.isaacsim.omniverse.nvidia.com/6.0.1/index.html) |
 | Articulation control | [Experimental prim APIs](https://docs.isaacsim.omniverse.nvidia.com/6.0.1/py/source/extensions/isaacsim.core.experimental.prims/docs/index.html) |
-| Isaac Lab on Antioch | [Engine guide](https://console.antioch.com/docs/simulation-capabilities/engines/isaac-lab-3-0) |
 | RL / imitation-learning environments | [Isaac Lab docs](https://isaac-sim.github.io/IsaacLab/main/index.html) — choose 3.0-compatible examples |
 | SO-101 hardware | [LeRobot SO-101](https://huggingface.co/docs/lerobot/so101) |
 | Physical recording / training | [LeRobot imitation learning](https://huggingface.co/docs/lerobot/il_robots) |

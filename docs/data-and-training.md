@@ -1,5 +1,8 @@
 # Demonstrations and training
 
+The SO-101 collection and export workflow on this page is optional. For general
+Antioch setup and usage, use the [Antioch Console docs](resources.md#antioch-console-documentation).
+
 ## Save simulated demonstrations
 
 Use `b` / `e` in [live teleop](so101.md#live-leader-to-simulation) to begin and save
