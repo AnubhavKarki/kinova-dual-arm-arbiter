@@ -3,7 +3,7 @@
 | Symptom | Check / action |
 | --- | --- |
 | Sign-in or organization error | Run `uv run antioch auth whoami`; accept the Alloy invite and select its organization. |
-| SO-101 asset not found | Check [provisioning status](assets.md); ask an organizer. Do not substitute customer assets. |
+| SO-101 asset not found | Check [asset catalog](assets.md); ask an organizer. Do not substitute customer assets. |
 | Session quota reached | Inspect your existing sessions and reuse one with `--session`. Release your idle sessions after saving outputs. |
 | Multiple sessions / wrong port | Use the same exact session ID for tunnel, scenario, file copy and replay. |
 | Bridge never says Connected | Check scenario logs for model/import/port errors; keep terminal 1 forwarding; ensure port 56321 is free. The bridge times out after 60 seconds. |
