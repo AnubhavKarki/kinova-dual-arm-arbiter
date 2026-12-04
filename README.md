@@ -44,6 +44,6 @@ and an example conversion prompt.
 [Antioch documentation links](docs/resources.md#antioch-console-documentation) ·
 [Troubleshooting](docs/troubleshooting.md) · [Validation status](docs/validation.md)
 
-The examples pin Python 3.12, Antioch 0.5.748, Isaac Sim 6.0.1, and optional
+The examples pin Python 3.12, Antioch 0.6.21, Isaac Sim 6.0.1, and optional
 LeRobot 0.6.1. Keep downloaded assets, credentials, and generated data out of
 commits; see [sources and asset usage](UPSTREAM.md).

@@ -2,7 +2,9 @@
 
 The starter was checked on **29 November 2026** with Antioch **0.5.748**,
 Isaac Sim **6.0.1**, Python **3.12**, and optional LeRobot **0.6.1**.
-These results apply to the pinned examples, not every catalog asset or physical arm.
+These historical results apply to the tested examples, not every catalog asset
+or physical arm. The current SDK pin is **0.6.21**; the engine image remains
+**0.5.748**. See the SDK upgrade checks below.
 
 | Area | Checked |
 | --- | --- |
@@ -49,3 +51,13 @@ The default is version `1.0.1`. The run saves `measurements.json`, `front.png`,
 and `perspective.png`. Check the results in the console; first-time renderer
 startup can take a few minutes. An explicit `--set version=1.0.0` tests the old
 asset against the corrected geometry requirements and is expected to fail.
+
+## SDK upgrade check (4 December 2026)
+
+With SDK **0.6.21**, `uv sync --locked`, all 16 local tests, Ruff, and discovery
+of all five scenarios passed on macOS. The Dockerfile remains on engine image
+**0.5.748**; no new cloud run or Windows execution was performed for this SDK
+update. Earlier cloud results above remain tied to their original versions.
+
+Each builder should follow [Update an existing checkout](onboarding.md#update-an-existing-checkout)
+and run `uv run antioch setup` once in the repo.

@@ -37,5 +37,5 @@ and optional hardware workflows.
 | Robot model source | [TheRobotStudio SO-ARM100](https://github.com/TheRobotStudio/SO-ARM100) |
 
 Antioch pins the runtime; upstream `main` documentation can move. This starter's
-commands are for SDK 0.5.748, Isaac Sim 6.0.1 and LeRobot 0.6.1. Check the pinned
+commands are for SDK 0.6.21, Isaac Sim 6.0.1 and LeRobot 0.6.1. Check the pinned
 source or installed `--help` when an upstream example differs.

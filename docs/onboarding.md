@@ -13,9 +13,6 @@ place of the console quickstart's downloadable starter; keep its locked dependen
 
 ## Run the hackathon starter
 
-This repository is private. Ask an organizer for GitHub access if cloning fails;
-your Antioch Console invitation does not grant GitHub access.
-
 After installing [uv](https://docs.astral.sh/uv/getting-started/installation/):
 
 ```bash
@@ -26,7 +23,13 @@ uv run python scripts/setup_project.py
 uv run antioch auth login
 uv run antioch auth switch --org org_HnzN6KJUhcYpReO2
 uv run antioch auth whoami
+uv run antioch setup
 ```
+
+`antioch setup` copies the agent skills and MCP configuration into this project.
+Each builder should run it once from the repo. If you previously installed the
+global Antioch plugin, follow the removal command printed by setup; no manual
+plugin installation is needed.
 
 Confirm that `whoami` reports **Alloy Robotics Hackathon**, then run:
 
@@ -43,6 +46,23 @@ The setup script gives each checkout a unique project ID and binds it to Alloy.
 Keep the generated `antioch.yaml` locally; it is intentionally ignored by Git.
 uv installs Python 3.12 if needed. No local GPU, Docker, or Isaac installation
 is required. The optional USB/keyboard workflow has not been validated on Windows.
+
+## Update an existing checkout
+
+Pull the latest starter changes, then run these commands from the repo:
+
+```bash
+uv sync --locked
+uv run antioch setup
+```
+
+This installs the exact SDK pin, **0.6.21**, and updates the project agent setup.
+If you use the optional hardware or dataset dependencies, include the same
+`--extra hardware` / `--extra dataset` options when syncing.
+
+The Dockerfile intentionally retains engine image **0.5.748** with Isaac Sim
+6.0.1. SDK 0.6 supports this older image. An engine upgrade is separate and will
+follow a successful cloud validation on the new image.
 
 ## Develop your project
 
