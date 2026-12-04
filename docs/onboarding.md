@@ -13,6 +13,9 @@ place of the console quickstart's downloadable starter; keep its locked dependen
 
 ## Run the hackathon starter
 
+This repository is private. Ask an organizer for GitHub access if cloning fails;
+your Antioch Console invitation does not grant GitHub access.
+
 After installing [uv](https://docs.astral.sh/uv/getting-started/installation/):
 
 ```bash
