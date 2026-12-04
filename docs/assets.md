@@ -23,6 +23,11 @@ for loading, downloading, and publishing. The optional SO-101 examples use
 `robots/so101-follower@v2`. Visual detail does not imply working physics: some
 scenes and props need colliders, masses, or task setup. Check the index before use.
 
+**Workcell update (4 December): use `hackathon/so101-workcell@1.0.1`.**
+Version `1.0.0` incorrectly scaled the tabletop and leg placement offsets.
+The corrected top surface is 0.42 m above ground. Update any explicit version
+pin and reload the asset in a new scene. See the [workcell check](validation.md#workcell-check-4-december-2026).
+
 ## NVIDIA's stock library
 
 Isaac's stock robots, scenes, and props remain on **NVIDIA's asset server**;

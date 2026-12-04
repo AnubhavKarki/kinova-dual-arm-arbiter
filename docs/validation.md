@@ -6,7 +6,7 @@ These results apply to the pinned examples, not every catalog asset or physical 
 
 | Area | Checked |
 | --- | --- |
-| Local setup | Locked environment, 16 behavioral tests, Ruff, and discovery of all four scenarios |
+| Local setup | Locked environment, 16 behavioral tests, Ruff, and scenario discovery |
 | Cloud simulation | Falling cube; SO-101 loading, joint motion, and rendered image |
 | Replay | Synthetic recording replayed through physics with finite measured joint states |
 | Teleoperation and data | Mock leader through authenticated tunnel; saved episode exported to a local LeRobot dataset with 9 state values and 6 actions |
@@ -29,3 +29,23 @@ Inspect the resulting checks, `so101.png`, and trajectory in **Scenarios** in
 your Antioch Console. Continue with the [optional SO-101 guide](so101.md) for
 replay and live teleoperation. See [data and training](data-and-training.md)
 for demonstration collection and export.
+
+## Workcell check (4 December 2026)
+
+`hackathon/so101-workcell@1.0.1` corrects the transform order that compressed
+placement offsets in `1.0.0`. It passed 12 checks in Isaac Sim 6.0.1: dimensions,
+0.42 m top surface, four leg positions and ground alignment, static colliders,
+nine falling cubes settling on the tabletop, an outside control cube falling
+to the ground, and two captured views. Front and perspective renders were also
+visually inspected. The asset contains only the table; test cubes are separate.
+
+Run the regression check with rendering enabled:
+
+```bash
+uv run antioch scenario run so101_workcell_check --stream
+```
+
+The default is version `1.0.1`. The run saves `measurements.json`, `front.png`,
+and `perspective.png`. Check the results in the console; first-time renderer
+startup can take a few minutes. An explicit `--set version=1.0.0` tests the old
+asset against the corrected geometry requirements and is expected to fail.

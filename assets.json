@@ -57,10 +57,10 @@
   },
   {
     "name": "hackathon/so101-workcell",
-    "version": "1.0.0",
-    "sha256": "e91faa2829890037c46754145e8b309b3c7a740dbdaf7c51bb99c848c1dbfc78",
+    "version": "1.0.1",
+    "sha256": "d777e7109450d72236de2683dd664b103b0021c27d540d1555eff27899c3d44e",
     "group": "Manipulation",
-    "notes": "60 \u00d7 50 cm table with static colliders; tabletop at 42 cm. Adjust robot/object mounting height."
+    "notes": "60 x 50 cm tabletop with top surface at 42 cm and four correctly placed legs. Static colliders; Isaac Sim geometry, cube-support physics, and renders checked. Fixes the transform-order bug in 1.0.0. Adjust robot/object mounting height."
   },
   {
     "name": "hackathon/so101-cube-set",
