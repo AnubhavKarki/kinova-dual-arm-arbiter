@@ -1,121 +1,67 @@
 # Assets and robots
 
-## NVIDIA's stock library — use directly
+## Alloy's catalog
 
-NVIDIA's Isaac library stays on its asset server. It is **not copied into the
-Alloy tenant**. Browse the version matching this starter:
+Open the [Antioch Console](https://console.antioch.com/assets?org_id=org_HnzN6KJUhcYpReO2),
+select **Alloy Robotics Hackathon**, then **Assets → Organization**. Start at the
+**Assets root** to see every folder; `hackathon/` contains only the workcell and cubes.
 
-- [All Isaac Sim 6.0.1 assets](https://docs.isaacsim.omniverse.nvidia.com/6.0.1/assets/usd_assets_overview.html)
+The starter's [22-asset index](../assets.json) lists exact names, versions,
+digests, and physics limitations. Browse the console for current availability.
+
+| Folder | Contents |
+| --- | --- |
+| `scenes/` | Warehouse, brake-caliper factory, woodland, home kitchen, hospital ward, and Pondicherry street scan |
+| `robots/` | SO-101 follower and six-wheel sidewalk delivery robot |
+| `hackathon/` | SO-101 workcell and three sizes of physics-ready cubes |
+| `objects/` | Vial rack, 2 ml vial, and geometric blocks |
+| `kits/warehouse/` | Pallet loads, racking, and safety props |
+| `mechanisms/` | Drawer workbench, hinged bin, cabinet, linear stage, parallel gripper, and safety gate |
+
+Follow [Manage assets in the console docs](https://console.antioch.com/docs/organization/manage-assets)
+for loading, downloading, and publishing. The optional SO-101 examples use
+`robots/so101-follower@v2`. Visual detail does not imply working physics: some
+scenes and props need colliders, masses, or task setup. Check the index before use.
+
+## NVIDIA's stock library
+
+Isaac's stock robots, scenes, and props remain on **NVIDIA's asset server**;
+the full library is not copied into Alloy. Browse the version matching your runtime:
+
+- [Isaac Sim 6.0.1 catalog](https://docs.isaacsim.omniverse.nvidia.com/6.0.1/assets/usd_assets_overview.html)
 - [Robots](https://docs.isaacsim.omniverse.nvidia.com/6.0.1/assets/usd_assets_robots.html)
 - [Environments](https://docs.isaacsim.omniverse.nvidia.com/6.0.1/assets/usd_assets_environments.html)
 - [Props](https://docs.isaacsim.omniverse.nvidia.com/6.0.1/assets/usd_assets_props.html)
-- [Sensors](https://docs.isaacsim.omniverse.nvidia.com/6.0.1/assets/usd_assets_sensors.html)
 
-These include manipulation arms, mobile robots, humanoids, warehouses, props and
-sensors. Use the catalog's exact relative path and applicable upstream terms.
-After the simulator has started (for example inside a scenario):
+The console's [asset guide](https://console.antioch.com/docs/organization/manage-assets#use-isaacs-own-robots-and-environments)
+explains how to reference NVIDIA assets. `antioch.load_asset` is for Antioch catalog
+entries; NVIDIA library URLs use native Isaac/USD references.
 
-```python
-from isaacsim.storage.native import get_assets_root_path
-from isaacsim.core.utils.stage import add_reference_to_stage
+## Bring an open-source digital twin
 
-root = get_assets_root_path()
-if not root:
-    raise RuntimeError("NVIDIA asset root is unavailable")
-add_reference_to_stage(
-    usd_path=f"{root.rstrip('/')}/Isaac/Environments/Simple_Warehouse/full_warehouse.usd",
-    prim_path="/World/Warehouse",
-)
-```
+You can find robot models in manufacturers' open-source repositories and robot
+description packages, such as [TheRobotStudio's SO-101 model](https://github.com/TheRobotStudio/SO-ARM100).
+**A URDF plus its referenced mesh files is fine**—you do not need a prebuilt USD.
+Check the model's license and retain its notices.
 
-Do not pass NVIDIA URLs or arbitrary file paths to `antioch.load_asset`.
-Use the native USD/Isaac reference API for those paths.
+After [setting up your agent with Antioch](https://console.antioch.com/docs/quickstart/set-up-your-agent),
+give it the model's source URL or local files. For example:
 
-## Alloy's curated catalog
+> Convert this open-source robot's URDF and meshes to a self-contained USD/USDZ
+> for Isaac Sim on Antioch. Preserve source attribution and check scale, joint
+> axes and limits, collisions, and inertial properties. Load it in a small test
+> scene, exercise its joints, and show me the result before publishing it to Alloy.
 
-**Available now: 22 assets**, published and storage-integrity checked on
-29 November 2026 in [Alloy's organization in the Antioch Console](https://console.antioch.com/?org_id=org_HnzN6KJUhcYpReO2).
-Browse the **Assets** tab. Names are grouped into `scenes/`, `robots/`,
-`hackathon/`, `objects/`, `kits/`, and `mechanisms/`.
-Exact version pins and SHA-256 digests are also in [assets.json](../assets.json).
+Conversion is a starting point, not calibration to physical hardware. Keep model
+downloads in the ignored `models/` directory. Only contribute models you have
+permission to use; never upload customer-specific assets.
 
-Do not add assets created for customers to this catalog. NVIDIA's stock
-library stays linked above. A visually detailed scene is not automatically a
-complete physics task: the table distinguishes visual geometry from authored
-colliders or articulation. Mechanism dynamics are estimates, not calibrated
-hardware. See [validation status](validation.md) for what has actually been run.
+## Asset usage and attribution
 
-### Scenes
+Access to a catalog asset does not make it open source or grant redistribution
+rights. Check its own terms before sharing files outside the hackathon. This repo
+contains an index and examples, not the model binaries.
 
-| Catalog name | Version | What you get |
-| --- | --- | --- |
-| `scenes/warehouse/pallet-storage` | `2.0.0` | Two layouts: cross aisle and bulk storage. Visual environment; add task-specific colliders. |
-| `scenes/factory/brake-caliper-line` | `1.0.0` | Four-station factory, robot arms, conveyors, guarding and AMR. Floor collider; no production controller or people. |
-| `scenes/outdoors/woodland` | `1.0.0` | Woodland, meadow and paths; trunk colliders. No drone or person included. |
-| `scenes/interiors/home-kitchen` | `1.0.0` | Domestic kitchen for scene composition. Visual geometry; add collision for interaction. |
-| `scenes/interiors/hospital-ward` | `1.0.0` | One hospital environment with collision geometry. Public AWS RoboMaker conversion; notices retained. |
-| `scenes/outdoors/pondicherry` | `1.0.0` | Scanned outdoor street with collision mesh. Niantic Spatial, CC BY 4.0; attribution required. |
-
-### Robots
-
-| Catalog name | Version | What you get |
-| --- | --- | --- |
-| `robots/so101-follower` | `v2` | Six-joint articulated follower used by the optional starter. Cloud motion/replay/bridge checked; physical calibration remains onsite. |
-| `robots/sidewalk-delivery-six-wheel` | `1.0.0` | Unbranded six-wheel delivery robot with suspension, opening lid and lights. Bring your own controller. |
-
-### Manipulation
-
-| Catalog name | Version | What you get |
-| --- | --- | --- |
-| `hackathon/so101-workcell` | `1.0.0` | 60 × 50 cm table with static colliders; tabletop at 42 cm. Adjust robot/object mounting height. |
-| `hackathon/so101-cube-set` | `1.0.0` | 25, 40 and 55 mm cubes with authored masses and box colliders. |
-| `objects/lab/vial-rack` | `1.0.0-alloy.1` | 19 × 10 cm vial rack. Repaired plain-blue material; visual-only. |
-| `objects/lab/vial-2ml` | `1.0.0-alloy.1` | 2 ml vial geometry. Repaired opaque material; visual-only. |
-| `objects/manipulation/geometric-blocks` | `1.0.0-alloy.1` | 18 shapes: blocks, sphere, cylinders, prisms, wedge, cone and pyramid. Repaired plain colors; visual-only. |
-
-### Building blocks
-
-| Catalog name | Version | What you get |
-| --- | --- | --- |
-| `kits/warehouse/pallet-loads` | `1.0.0` | 19 components: totes, drums, boxes, wrapped loads and roll cage. No physics. |
-| `kits/warehouse/pallet-racking` | `1.0.0` | 18 components: frames, beams, decks, spacers, guards and labels. No physics. |
-| `kits/warehouse/safety-props` | `1.0.0` | 21 components: barriers, signs, guards, arrows, markings and a painted-reflection mirror. No physics. |
-
-### Mechanisms
-
-| Catalog name | Version | What you get |
-| --- | --- | --- |
-| `mechanisms/drawer-workbench` | `1.0.0` | Articulated drawer/workbench with drives and colliders. |
-| `mechanisms/hinged-waste-bin` | `1.0.0` | Driven hinged lid and colliders. |
-| `mechanisms/industrial-cabinet` | `1.0.0` | Articulated cabinet with drives and colliders. |
-| `mechanisms/linear-stage` | `1.0.0` | Driven linear stage with colliders. |
-| `mechanisms/parallel-gripper` | `1.0.0` | Driven gripper mechanism with colliders. |
-| `mechanisms/safety-gate` | `1.0.0` | Driven safety gate with colliders. |
-
-### Load a catalog asset
-
-Follow [Manage assets in the Antioch Console docs](https://console.antioch.com/docs/organization/manage-assets)
-for browsing, downloading and publishing. In a running scenario:
-
-```python
-import antioch
-antioch.load_asset("robots/so101-follower", prim_path="/World/Robot", version="v2")
-```
-
-The optional SO-101 starter uses that exact name and version. Verify availability:
-
-```bash
-uv run antioch asset show robots/so101-follower --version v2
-```
-
-The three `objects/` packages have Alloy-specific material repairs: missing
-source textures were replaced with plain-color UsdPreviewSurface materials.
-Geometry is retained, the vial is opaque, and no physics was added. Use the
-physics-ready cube set for the simplest manipulation starting point.
-
-### Source attribution
-
-- SO-101 geometry: [TheRobotStudio SO-ARM100](https://github.com/TheRobotStudio/SO-ARM100/tree/7629d2ad9853d10fb903093a33ef6114099d97e5), Apache-2.0; [license copy](../third_party/SO-ARM100-LICENSE). The catalog package is an Antioch USD conversion of the upstream model; Alloy uses the existing conversion unchanged.
-- Hospital ward: [AWS RoboMaker Hospital World](https://github.com/aws-robotics/aws-robomaker-hospital-world/tree/39969a9d250135835cf13b480865647d1a87b6f4); upstream and component license notices are embedded in the package.
-- Pondicherry: [Niantic Spatial real2sim sample scenes](https://huggingface.co/datasets/NianticSpatial/real2sim-sample-usdz-scenes/tree/f7ca59406bf15cdaf28e9c95bb99a317ebd7c83c), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Credit Niantic Spatial and preserve the embedded conversion/attribution details when sharing derivatives.
-- Other entries are curated Antioch general-library models or original procedural assets; retain their embedded provenance and applicable component notices.
+- SO-101: [TheRobotStudio SO-ARM100](https://github.com/TheRobotStudio/SO-ARM100/tree/7629d2ad9853d10fb903093a33ef6114099d97e5), Apache-2.0; [license copy](../third_party/SO-ARM100-LICENSE).
+- Hospital ward: [AWS RoboMaker Hospital World](https://github.com/aws-robotics/aws-robomaker-hospital-world/tree/39969a9d250135835cf13b480865647d1a87b6f4); retain the package's upstream and component notices.
+- Pondicherry: [Niantic Spatial real2sim samples](https://huggingface.co/datasets/NianticSpatial/real2sim-sample-usdz-scenes/tree/f7ca59406bf15cdaf28e9c95bb99a317ebd7c83c), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); credit Niantic Spatial and retain conversion notes.

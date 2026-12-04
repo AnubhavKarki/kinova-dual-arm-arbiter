@@ -1,42 +1,60 @@
-# Start here
+# Hackathon starter setup
 
-## 1. Accept your email invitation
+**First accept your email invitation**, sign in to the
+[Antioch Console](https://console.antioch.com/?org_id=org_HnzN6KJUhcYpReO2), and
+confirm access to **Alloy Robotics Hackathon**. Ask an organizer if access is missing.
 
-Accept the email invitation to the **Antioch Console** using the invited email
-address. Then sign in to the [Antioch Console](https://console.antioch.com/?org_id=org_HnzN6KJUhcYpReO2)
-and confirm access to **Alloy Robotics Hackathon**. Ask an organizer if the invite
-is missing or you cannot see the organization; the URL alone does not grant access.
+Use the **console documentation directly for main onboarding**:
+[install and sign in](https://console.antioch.com/docs/quickstart/install-the-sdk),
+[set up your agent](https://console.antioch.com/docs/quickstart/set-up-your-agent),
+and [local development](https://console.antioch.com/docs/running/local-development).
+The steps below configure this repository's examples. Use this checkout in
+place of the console quickstart's downloadable starter; keep its locked dependencies.
 
-## 2. Use the documentation in the Antioch Console
+## Run the hackathon starter
 
-**Best practice: use the console docs directly for Antioch setup and usage.**
-They are the primary reference; this repo only adds hackathon-specific examples
-and configuration.
+After installing [uv](https://docs.astral.sh/uv/getting-started/installation/):
 
-- [Welcome to Antioch](https://console.antioch.com/docs/quickstart/welcome-to-antioch)
-- [Install the SDK](https://console.antioch.com/docs/quickstart/install-the-sdk) — development setup and authentication
-- [Set up your agent](https://console.antioch.com/docs/quickstart/set-up-your-agent) — optional Codex / Claude Code support
-- [Local development](https://console.antioch.com/docs/running/local-development) — edit, sync, and run code
-- [Sessions](https://console.antioch.com/docs/platform/sessions) — interactive compute and session lifecycle
-- [More Antioch sections and separate external docs](resources.md)
+```bash
+git clone https://github.com/antioch-robotics/alloy-hackathon.git
+cd alloy-hackathon
+uv sync --locked
+uv run python scripts/setup_project.py
+uv run antioch auth login
+uv run antioch auth switch --org org_HnzN6KJUhcYpReO2
+uv run antioch auth whoami
+```
 
-## 3. Run the hackathon starter
+Confirm that `whoami` reports **Alloy Robotics Hackathon**, then run:
 
-Follow the [README first cloud run](../README.md#first-cloud-run). Its setup script
-creates a unique project ID and binds the project to Alloy. Confirm that
-`uv run antioch auth whoami` reports **Alloy Robotics Hackathon** before running.
+```bash
+uv run antioch scenario collect falling_cube
+uv run antioch scenario run falling_cube --no-stream
+```
 
-The starter uses Python 3.12, installed automatically by uv if needed. No local
-GPU, Docker, or Isaac installation is required. macOS and Linux are supported;
-Windows participants can use WSL for ordinary cloud development. The optional
-USB / keyboard teleoperation workflow has not been validated on Windows.
+Open **Scenarios** in the console and find the printed run ID to inspect its
+checks and output. This cube example needs no catalog assets. The first build
+and startup can take a few minutes.
 
-## 4. Choose your project
+The setup script gives each checkout a unique project ID and binds it to Alloy.
+Keep the generated `antioch.yaml` locally; it is intentionally ignored by Git.
+uv installs Python 3.12 if needed. No local GPU, Docker, or Isaac installation
+is required. The optional USB/keyboard workflow has not been validated on Windows.
 
-Explore the [available assets and robots](assets.md) or bring your own project.
-**The [SO-101 workflow](so101.md) is optional**: use it if you want to connect a
-physical leader to simulation, record a leader–follower pair, or collect simulated
-demonstrations. It is not required for onboarding or participating.
+## Develop your project
 
-For an Isaac Lab project, start with the [Isaac Lab engine guide in the console](https://console.antioch.com/docs/simulation-capabilities/engines/isaac-lab-3-0)
-and use its project/runtime setup. This repository's default image is Isaac Sim.
+Follow the console's [development guide](https://console.antioch.com/docs/running/local-development)
+and [session guide](https://console.antioch.com/docs/platform/sessions) for running,
+syncing, and releasing compute. This starter syncs `sim/` and `so101/`; keep
+simulator imports inside scenario functions so discovery works locally.
+
+```bash
+uv run pytest -q
+uv run ruff check so101 sim examples tests scripts
+uv run antioch scenario collect
+```
+
+Explore [assets and robots](assets.md), or follow the [optional SO-101 guide](so101.md).
+For Isaac Lab, use its [console engine guide](https://console.antioch.com/docs/simulation-capabilities/engines/isaac-lab-3-0)
+to configure a separate project; this starter uses Isaac Sim. If current console
+examples differ from this pinned SDK, check `uv run antioch COMMAND --help`.

@@ -53,6 +53,6 @@ clipped. A mapping mismatch is a setup problem to resolve before fitting dynamic
 
 The initial pose is set once and velocity is assumed zero. The rest of the
 rollout uses physics drive targets and real simulator readback. Camera images,
-torques, Cartesian ground truth, and policy actions are not provided. The
-your project defines resampling/alignment, metrics, data splits, fitted model,
+torques, Cartesian ground truth, and policy actions are not provided. Your
+project defines resampling/alignment, metrics, data splits, fitted model,
 and validation experiments.
