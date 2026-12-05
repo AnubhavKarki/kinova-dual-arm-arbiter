@@ -75,6 +75,7 @@ dependencies = [
     { name = "antioch-sim" },
     { name = "mcap" },
     { name = "mujoco" },
+    { name = "pillow" },
     { name = "pyyaml" },
     { name = "websockets" },
 ]
@@ -100,6 +101,7 @@ requires-dist = [
     { name = "lerobot", extras = ["feetech", "hardware"], marker = "extra == 'hardware'", specifier = "==0.6.1" },
     { name = "mcap", specifier = ">=1.1,<2" },
     { name = "mujoco", specifier = ">=4.1.0" },
+    { name = "pillow", specifier = ">=12.3.0" },
     { name = "pyyaml", specifier = ">=6,<7" },
     { name = "websockets", specifier = ">=13,<15" },
 ]
