@@ -1,49 +1,153 @@
-# Alloy Robotics Hackathon × Antioch
+# Kinova Dual-Arm Reach-Aware Arbiter
 
-Antioch lets you develop robotics simulations on your laptop and run them on
-cloud GPUs with Isaac Sim or Isaac Lab. Use the console to view simulations,
-inspect results, and manage assets. No local GPU or Isaac installation is needed.
+**Alloy Robotics x OpenAI Physical AI Hackathon — 5 December 2026**
 
-## Start here
+A two-arm reach-aware arbiter with a live digital twin. The operator types a target
+in the shared workspace. The system decides which arm may take it (or refuses),
+explains why, previews the decision in the twin, and logs every result to MCAP.
 
-1. **Accept your email invitation to the Antioch Console** using the invited
-   address. Open the [Antioch Console](https://console.antioch.com/?org_id=org_HnzN6KJUhcYpReO2)
-   and select **Alloy Robotics Hackathon**. Ask an organizer if your invite is missing.
-2. **Use the [documentation inside the Antioch Console](https://console.antioch.com/docs/quickstart/welcome-to-antioch)
-   for main onboarding and platform usage.** Start with
-   [SDK setup](https://console.antioch.com/docs/quickstart/install-the-sdk) and
-   [agent setup](https://console.antioch.com/docs/quickstart/set-up-your-agent).
-3. Follow the [hackathon starter setup](docs/onboarding.md) to run the examples
-   in this repo, or use your own project with Antioch.
+> **What is real, what is mocked:**
+> All robot motion is **SIMULATED** — no Kinova hardware is connected in this demo.
+> Arm B base pose is **ASSUMED** (0.80 m from Arm A, facing back) — not physically measured.
+> The reach envelope check is **APPROXIMATE** (cylindrical annulus, not true kinematic workspace).
+> IK confirmation is **NOT CHECKED** — Kortex API unavailable on this machine.
+> Joint angles are **SIMULATED** (sinusoidal breathing motion around home pose).
+> The digital twin runs as a local web server (no Antioch cloud GPU — invite not received).
 
-## Assets and robots
+---
 
-- **Alloy catalog:** in the console, open **Assets → Organization**. At the root
-  you'll find scenes, robots, props, warehouse kits, and articulated mechanisms
-  across several folders—not just `hackathon/`.
-- **NVIDIA library:** use Isaac's stock robots, environments, and props directly
-  from NVIDIA; the full library is not copied into Alloy.
-- **Bring your own robot:** open-source digital twins are welcome. A URDF with
-  its referenced meshes is a valid starting point; ask your Antioch-enabled
-  agent to convert it to USD and check scale, joints, and physics.
+## Demo (3 terminals)
 
-See [Assets and robots](docs/assets.md) for the short catalog, library links,
-and an example conversion prompt.
+```bash
+# Terminal 1 — digital twin + workspace UI
+uv run python -m sim.web_twin
+# Open http://localhost:8080
 
-## Choose a project
+# Terminal 2 — simulated joint streams (SIMULATED)
+uv run python -m kinova.sim_bridge --arm arm_a --port 56321 &
+uv run python -m kinova.sim_bridge --arm arm_b --port 56322
 
-**SO-101 is optional.** Hardware is not required to participate.
+# Terminal 3 — arbiter CLI
+uv run python -m arbiter.cli
+```
 
-| Goal | Start with |
-| --- | --- |
-| Run a simulation without hardware | [Starter setup](docs/onboarding.md#run-the-hackathon-starter) and `sim/smoke.py` |
-| Control a simulated SO-101 from a physical leader | [Optional SO-101 guide](docs/so101.md) |
-| Collect demonstrations or explore training | [Data and training](docs/data-and-training.md) |
-| Find simulator and robot APIs | [External documentation](docs/resources.md#external-documentation) |
+Type targets at the prompt: `x y z` in metres, e.g. `0.3 0 0.5`
 
-[Antioch documentation links](docs/resources.md#antioch-console-documentation) ·
-[Troubleshooting](docs/troubleshooting.md) · [Validation status](docs/validation.md)
+The browser shows a coloured dot at the target and an arrow to the winning arm.
+Colours: green = Arm A, blue = Arm B, red = neither.
 
-The examples pin Python 3.12, Antioch 0.6.21, Isaac Sim 6.0.1, and optional
-LeRobot 0.6.1. Keep downloaded assets, credentials, and generated data out of
-commits; see [sources and asset usage](UPSTREAM.md).
+### Demo targets for judges
+
+| Input | Expected result |
+|---|---|
+| `-0.3 0 0.5` | Only Arm A |
+| `1.5 0 0.5` | Only Arm B |
+| `0.2 0 0.5` | Both — Arm A nearer |
+| `0.65 0 0.5` | Both — Arm B nearer |
+| `0.4 0 1.5` | Neither (z too high) |
+
+---
+
+## Setup
+
+```bash
+git clone https://github.com/AnubhavKarki/kinova-dual-arm-arbiter.git
+cd kinova-dual-arm-arbiter
+uv sync --locked
+```
+
+Requires [uv](https://docs.astral.sh/uv/getting-started/installation/). Python 3.12.
+No GPU, no Isaac Sim, no Kinova hardware needed to run the demo.
+
+---
+
+## Run tests
+
+```bash
+uv run pytest tests/ -v
+# 13 passed — all four arbiter cases + envelope checks
+
+uv run python -c "from log.mcap_logger import verify_roundtrip; verify_roundtrip()"
+# MCAP JSON roundtrip OK
+```
+
+---
+
+## Architecture
+
+```
+kinova/sim_bridge.py        SIMULATED joint angles (sinusoidal)
+        │  alloy-kinova-v1 TCP
+        ▼
+sim/web_twin.py             WebSocket server + HTTP workspace UI
+        │  WebSocket
+        ▼
+browser localhost:8080      Live workspace view — reach envelopes,
+                            target sphere, decision overlay
+
+arbiter/cli.py              Operator types target (x, y, z)
+        │  arbiter/arbiter.py — pure functions, no I/O
+        │  APPROXIMATE cylindrical envelope check
+        │  TCP preview command → web_twin
+        ▼
+log/mcap_logger.py          Decisions + joint telemetry → outputs/arbiter.mcap
+```
+
+### Arbiter logic (pure functions, unit tested)
+
+- Only A can reach → A
+- Only B can reach → B
+- Both can reach → nearer base wins
+- Neither can reach → refuse with reason
+
+Every result includes a reason string. Envelope check labelled APPROXIMATE throughout.
+IK confirmation omitted — Kortex API lives in `~/kvenv` on a separate machine.
+
+### Config (`config/robots.yaml`)
+
+Arm A: origin (0, 0), yaw 0.
+Arm B: (0.80, 0), yaw π — **ASSUMED, not measured**.
+Shared zone: x=[0.10, 0.70], y=[−0.45, 0.45].
+Reach envelope: 0.15–0.90 m radius, z 0.05–1.10 m.
+
+---
+
+## MCAP log
+
+Decisions and joint telemetry are written to `outputs/arbiter.mcap`.
+Topics: `/arbiter/decision`, `/kinova/joints`. Message encoding: JSON.
+Upload to [Alloy](https://aus.usealloy.ai) via the web interface.
+
+Verify the format:
+```bash
+uv run python -c "from log.mcap_logger import verify_roundtrip; verify_roundtrip()"
+```
+
+---
+
+## What would be real with the full hardware setup
+
+- Both Kinova Gen3 lite arms connected via USB (`192.168.1.10`, `192.168.1.11`)
+- `kinova/sim_bridge.py` replaced with a real Kortex API bridge reading joint angles
+- Kortex `ComputeInverseKinematics` called to confirm reachability before dispatch
+- Arm B base pose measured and entered in `config/robots.yaml`
+- Real motion only after operator types `yes, move` — dry run and twin preview first
+- Antioch cloud GPU running `sim/twin.py` with Isaac Sim 6.0.1 (pending invite)
+- Gen3 lite URDF converted to USD and loaded as two articulations in the scene
+
+---
+
+## AI tools used
+
+- **Claude Code (claude-sonnet-4-6)** — all code in this repo written and tested by Claude Code
+  during the hackathon session. Prompts, architecture decisions, and hardware config
+  provided by the operator.
+- No other AI tools used.
+
+---
+
+## Licence
+
+Project code: MIT.
+Kinova `kortex_description` URDF and meshes: BSD-3-Clause (Kinova Robotics).
+See `models/kortex_description/` for the upstream licence.

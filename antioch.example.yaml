@@ -15,9 +15,25 @@ services:
         target: /workspace/project/so101
       - source: sim
         target: /workspace/project/sim
+      - source: kinova
+        target: /workspace/project/kinova
+      - source: arbiter
+        target: /workspace/project/arbiter
+      - source: config
+        target: /workspace/project/config
+      - source: models
+        target: /workspace/project/models
     ports:
       - name: teleop
         port: 56321
+        protocol: tcp
+        direction: client-to-service
+      - name: arm_b
+        port: 56322
+        protocol: tcp
+        direction: client-to-service
+      - name: cmd
+        port: 56323
         protocol: tcp
         direction: client-to-service
 suites:
